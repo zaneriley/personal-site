@@ -41,8 +41,10 @@ defmodule PortfolioWeb.LiveHelpers do
                          "Portfolio of Zane Riley, a Product Designer based in Tokyo with over 10 years of experience."
                        )
 
-  # Embedded views (the footer weather) own their assigns and have no route metadata.
-  def on_mount(:default, :not_mounted_at_router, _session, socket),
+  # Embedded views (the footer weather) own their assigns and have no route
+  # metadata. A live_session applies its hook to them too, so this matches
+  # every hook, including :admin.
+  def on_mount(_hook, :not_mounted_at_router, _session, socket),
     do: {:cont, socket}
 
   def on_mount(:default, params, session, socket) do
