@@ -96,7 +96,7 @@ COPY --chown=elixir:elixir . .
 # Conditionally digest assets, create a release, and clean up based on MIX_ENV
 RUN if [ "${MIX_ENV}" = "prod" ]; then \
   mkdir -p /app/priv/static \
-  && cp -r /public/* /app/priv/static/ \
+  && cp -R /public/* /app/priv/static/ \
   && mix compile --warnings-as-errors \
   && mix phx.digest && mix release; fi
 
