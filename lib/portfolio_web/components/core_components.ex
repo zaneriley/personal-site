@@ -59,30 +59,36 @@ defmodule PortfolioWeb.CoreComponents do
       phx-mounted={@show && show_modal(@id)}
       phx-remove={hide_modal(@id)}
     >
-      <div id={"#{@id}-bg"} aria-hidden="true" />
+      <div
+        id={"#{@id}-bg"}
+        class="fixed inset-[0] z-40 bg-zinc-950/80"
+        aria-hidden="true"
+      />
       <div
         aria-labelledby={"#{@id}-title"}
         aria-describedby={"#{@id}-description"}
         role="dialog"
         aria-modal="true"
         tabindex="0"
+        class="fixed inset-[0] z-50 overflow-y-auto"
       >
-        <div>
-          <div>
+        <div class="flex min-h-full items-start justify-center p-md">
+          <div class="w-full max-w-[48rem]">
             <.focus_wrap
               id={"#{@id}-container"}
               phx-mounted={@show && show_modal(@id)}
               phx-window-keydown={hide_modal(@on_cancel, @id)}
               phx-key="escape"
               phx-click-away={hide_modal(@on_cancel, @id)}
+              class="relative rounded-lg bg-[var(--surface-panel)] p-md shadow-lg"
             >
-              <div>
+              <div class="absolute top-2xs right-2xs">
                 <button
                   phx-click={hide_modal(@on_cancel, @id)}
                   type="button"
                   aria-label={gettext("close")}
                 >
-                  <Heroicons.x_mark solid class="h-6 w-6" />
+                  <Heroicons.x_mark solid class="h-md w-md" />
                 </button>
               </div>
               <div id={"#{@id}-content"}>
@@ -243,9 +249,9 @@ defmodule PortfolioWeb.CoreComponents do
   def simple_form(assigns) do
     ~H"""
     <.form :let={f} for={@for} as={@as} {@rest}>
-      <div>
+      <div class="flex flex-col gap-md">
         {render_slot(@inner_block, f)}
-        <div :for={action <- @actions}>
+        <div :for={action <- @actions} class="flex items-center gap-md">
           {render_slot(action, f)}
         </div>
       </div>
@@ -272,8 +278,8 @@ defmodule PortfolioWeb.CoreComponents do
     <button
       type={@type}
       class={[
-        "phx-submit-loading:opacity-75 rounded-lg bg-zinc-900 hover:bg-zinc-700 py-2 px-3",
-        "text-sm font-semibold leading-6 text-white active:text-white/80",
+        "phx-submit-loading:opacity-75 rounded-lg bg-zinc-900 hover:bg-zinc-700 py-3xs px-2xs",
+        "font-semibold text-[theme(colors.white)]",
         @class
       ]}
       {@rest}
@@ -368,7 +374,13 @@ defmodule PortfolioWeb.CoreComponents do
     ~H"""
     <div phx-feedback-for={@name}>
       <.label for={@id}>{@label}</.label>
-      <select id={@id} name={@name} multiple={@multiple} {@rest}>
+      <select
+        id={@id}
+        name={@name}
+        multiple={@multiple}
+        class="mt-3xs block w-full rounded-lg border border-zinc-500 bg-[var(--surface-step-down)] py-3xs px-2xs text-main"
+        {@rest}
+      >
         <option :if={@prompt} value="">{@prompt}</option>
         {Phoenix.HTML.Form.options_for_select(@options, @value)}
       </select>
@@ -385,10 +397,9 @@ defmodule PortfolioWeb.CoreComponents do
         id={@id || @name}
         name={@name}
         class={[
-          "mt-2 block min-h-[6rem] w-full rounded-lg border-zinc-300 py-[7px] px-[11px]",
-          "text-zinc-900 focus:border-zinc-400 focus:outline-none focus:ring-4 focus:ring-zinc-800/5 sm:text-sm sm:leading-6",
-          "phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400 phx-no-feedback:focus:ring-zinc-800/5",
-          "border-zinc-300 focus:border-zinc-400 focus:ring-zinc-800/5",
+          "mt-3xs block min-h-[12rem] w-full rounded-lg border py-3xs px-2xs",
+          "bg-[var(--surface-step-down)] text-main focus:outline-none focus:ring-2",
+          "border-zinc-500 focus:border-zinc-400 focus:ring-zinc-400/30",
           @errors != [] &&
             "border-rose-400 focus:border-rose-400 focus:ring-rose-400/10"
         ]}
@@ -409,10 +420,9 @@ defmodule PortfolioWeb.CoreComponents do
         id={@id || @name}
         value={Phoenix.HTML.Form.normalize_value(@type, @value)}
         class={[
-          "mt-2 block w-full rounded-lg border-zinc-300 py-[7px] px-[11px]",
-          "text-zinc-900 focus:outline-none focus:ring-4 sm:text-sm sm:leading-6",
-          "phx-no-feedback:border-zinc-300 phx-no-feedback:focus:border-zinc-400 phx-no-feedback:focus:ring-zinc-800/5",
-          "border-zinc-300 focus:border-zinc-400 focus:ring-zinc-800/5",
+          "mt-3xs block w-full rounded-lg border py-3xs px-2xs",
+          "bg-[var(--surface-step-down)] text-main focus:outline-none focus:ring-2",
+          "border-zinc-500 focus:border-zinc-400 focus:ring-zinc-400/30",
           @errors != [] &&
             "border-rose-400 focus:border-rose-400 focus:ring-rose-400/10"
         ]}
@@ -431,7 +441,7 @@ defmodule PortfolioWeb.CoreComponents do
 
   def label(assigns) do
     ~H"""
-    <label for={@for}>
+    <label for={@for} class="block font-semibold">
       {render_slot(@inner_block)}
     </label>
     """
@@ -444,8 +454,11 @@ defmodule PortfolioWeb.CoreComponents do
 
   def error(assigns) do
     ~H"""
-    <.typography tag="p" color="inherit">
-      <Heroicons.exclamation_circle mini class="inline-block h-1xs w-1xs" />
+    <.typography
+      tag="p"
+      color="inherit"
+      class="mt-3xs text-[theme(colors.rose.400)]"
+    >
       <Heroicons.exclamation_circle mini class="inline-block h-1xs w-1xs" />
       {render_slot(@inner_block)}
     </.typography>
