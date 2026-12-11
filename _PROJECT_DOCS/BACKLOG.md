@@ -103,21 +103,15 @@ handling and regression checks**.
 
 - **Done 2026-11-06: the CSS byte budget is removed.** Z's call: it was blocking
   layout work without helping right now. The gate still reports CSS bytes, and
-  the total-bytes budget still applies. The JS half of the item below stands.
-- **Get CSS and JS back under budget before 2026-11-30.** PR #110 (header
-  rework, sun/moon toggle, footer weather) pushed every contracted route to
-  10,733 compressed CSS bytes against the 10,000 ratchet and 52,098 JS bytes
-  against 52,000. Z approved carrying this as two dated exceptions in
-  `ci/contracts/routes.json`; they expire 2026-11-30, after which the gate
-  fails. Needed: about 750 compressed CSS bytes and 100 JS bytes. Candidates:
-  the hide-on-scroll header styles in `_navigation.css`, the footer and
-  weather styles in `_footer.css`, the toggle styles in `_theme-switcher.css`,
-  and the navigation and weather hooks. Remove each exception when its number
-  is back under the ratchet; do not extend them.
-  2026-10-31: the header language switch landed at no net CSS cost by moving
-  link and hero layout onto existing utilities and removing the unused
-  `.logo-monochrome` rule from `_color.css` (an employer-logo mask, never
-  called). Restore it from git history when a page first needs it.
+  the total-bytes budget still applies. The unused `.logo-monochrome` rule was
+  removed from `_color.css` on 2026-10-31 (an employer-logo mask, never
+  called); restore it from git history when a page first needs it.
+- **Done 2026-12-11: JS is back under its 52,000-byte budget.** PR #110 and
+  PR #122 had pushed every route to 52,098 and then 52,425 compressed JS bytes,
+  carried as a dated exception that expired 2026-11-30 and has failed the
+  nightly prod build since. Main at `963c3a1` measures 51,756 bytes on every
+  contracted route (prod build run 48436385717), so the exception is removed
+  rather than extended. Headroom is 244 bytes.
 
 ## Asset handling and regression checks
 

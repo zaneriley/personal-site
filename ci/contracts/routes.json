@@ -76,16 +76,7 @@
       "max_fcp_ms": 1400,
       "max_cls": 0.1
     },
-    "exceptions": [
-      {
-        "budget": "max_js_bytes",
-        "allowed": 52425,
-        "routes": "all",
-        "recorded": "2026-11-05",
-        "expires": "2026-11-30",
-        "reason": "Navigation hook, theme toggle motion, and weather digit motion (PR #110), then the action button press light (PR #122). Approved by Z; cut back under 52000 before expiry. See BACKLOG.md, Page weight."
-      }
-    ]
+    "exceptions": []
   },
   "routes": [
     {
