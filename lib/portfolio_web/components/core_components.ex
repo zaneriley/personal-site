@@ -164,11 +164,11 @@ defmodule PortfolioWeb.CoreComponents do
       phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> hide("##{@id}")}
       role="alert"
       class={[
-        "fixed hidden top-2 right-2 w-80 sm:w-96 z-50 rounded-lg p-3 shadow-md shadow-zinc-900/5 ring-1",
+        "fixed hidden top-1xs right-1xs w-[20rem] sm:w-[24rem] z-50 rounded-lg p-1xs shadow-md shadow-zinc-900/5 ring-1",
         @kind == :info &&
-          "bg-emerald-50 text-emerald-800 ring-emerald-500 fill-cyan-900",
+          "bg-emerald-50 text-[theme(colors.emerald.800)] ring-emerald-500 fill-cyan-900",
         @kind == :error &&
-          "bg-rose-50 p-3 text-rose-900 shadow-md ring-rose-500 fill-rose-900"
+          "bg-rose-50 text-[theme(colors.rose.900)] ring-rose-500 fill-rose-900"
       ]}
       {@rest}
     >
@@ -182,17 +182,7 @@ defmodule PortfolioWeb.CoreComponents do
           :if={@kind == :error}
           mini
           class="inline-block h-1xs w-1xs"
-        />> {@title}
-        <Heroicons.information_circle
-          :if={@kind == :info}
-          mini
-          class="inline-block h-1xs w-1xs"
-        />
-        <Heroicons.exclamation_circle
-          :if={@kind == :error}
-          mini
-          class="inline-block h-1xs w-1xs"
-        />> {@title}
+        /> {@title}
       </.typography>
       <.typography tag="p" color="inherit">{msg}</.typography>
       <button :if={@close} type="button" aria-label={gettext("close")}>
